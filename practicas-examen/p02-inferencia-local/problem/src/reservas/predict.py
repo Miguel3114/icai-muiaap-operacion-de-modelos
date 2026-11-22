@@ -18,7 +18,16 @@ def main(argv: list[str] | None = None) -> int:
     #   escribe "Error: ..." en sys.stderr y devuelve 1. Un CLI no debe
     #   terminar con una traza de Python.
     #   Comprobacion: tests/test_cli.py
-    raise NotImplementedError("TODO: main")
+    try:
+        with open(args.input, encoding="utf-8") as f:
+            datos = json.load(f)
+        resultado = predecir(datos)
+    except (OSError, json.JSONDecodeError, ValueError) as e:
+        print(f"Error: {e}", file=sys.stderr)
+        return 1
+    print(json.dumps(resultado))
+    return 0
+    
 
 
 if __name__ == "__main__":
