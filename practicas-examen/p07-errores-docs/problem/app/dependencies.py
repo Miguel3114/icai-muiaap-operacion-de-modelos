@@ -27,7 +27,14 @@ def obtener_artefacto() -> Artefacto:
     #   No pongas en detail el texto de la excepcion. Y no captures Exception:
     #   un bug nuestro debe seguir siendo un 500.
     #   Comprobacion: tests/test_errores.py
-    return cargar_modelo()
+    try:
+        return cargar_modelo()
+    except (FileNotFoundError, ArtefactoIncompatible, ValidationError) as error:
+        raise HTTPException(
+            status_code = status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail = MENSAJE_MODELO_NO_DISPONIBLE,
+        ) from error
+
 
 
 ArtefactoDep = Annotated[Artefacto, Depends(obtener_artefacto)]
