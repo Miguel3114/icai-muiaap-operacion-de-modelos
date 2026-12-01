@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 
 # TODO 1a: carga el fichero .env (si existe) llamando a load_dotenv(). Por
 #   defecto no pisa las variables que ya existen en el entorno.
-
+load_dotenv()
 
 def obtener_api_key() -> str | None:
     """Clave que deben enviar los clientes, o None si no esta configurada."""
@@ -18,4 +18,4 @@ def obtener_api_key() -> str | None:
     #   y no en una constante al importar el modulo: asi los tests pueden
     #   cambiarla con monkeypatch.setenv.
     #   Comprobacion: tests/test_seguridad.py::test_la_clave_* y test_sin_clave_* y test_clave_vacia_*
-    raise NotImplementedError("TODO 1b: obtener_api_key")
+    return os.getenv("API_KEY") or None
